@@ -296,7 +296,7 @@ class MainActivity : Activity() {
         apps.clear()
         resolved.mapNotNull { info ->
             val packageName = info.activityInfo.packageName
-            if (packageName == packageName) null else AppEntry(
+            if (packageName == this@MainActivity.packageName) null else AppEntry(
                 info.loadLabel(pm).toString(), packageName, info.loadIcon(pm)
             )
         }.distinctBy { it.packageName }
